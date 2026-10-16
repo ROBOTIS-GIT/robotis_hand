@@ -168,6 +168,8 @@ void PressureBroadcaster::configure_message()
   for (size_t i = 0; i < sensor_names_.size(); ++i) {
     auto & sensor = message.sensors[i];
     sensor.sensor_name = sensor_names_[i];
+    sensor.pressure_names.resize(interface_names_.size());
+    sensor.pressure_values.resize(interface_names_.size());
 
     for (size_t j = 0; j < interface_names_.size(); ++j) {
       sensor.pressure_names[j] = interface_names_[j];

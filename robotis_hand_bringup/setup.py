@@ -14,7 +14,9 @@ setup(
         ('share/ament_index/resource_index/packages', ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
         (os.path.join('share', package_name, 'launch'), glob('launch/*.py')),
-        (os.path.join('share', package_name, 'config/hx5_d20'), glob('config/hx5_d20/*')),
+        (os.path.join('share', package_name, 'config/hx5_d20_rev1'), glob('config/hx5_d20_rev1/*')),
+        (os.path.join('share', package_name, 'config/hx5_d20_rev2'), glob('config/hx5_d20_rev2/*')),
+        (os.path.join('share', package_name, 'config/hx5_d20_rev3'), glob('config/hx5_d20_rev3/*')),
         (os.path.join('share', package_name, 'worlds'), glob('worlds/*')),
         (os.path.join('share', package_name), ['robotis_hand_cdc.rules']),
 
