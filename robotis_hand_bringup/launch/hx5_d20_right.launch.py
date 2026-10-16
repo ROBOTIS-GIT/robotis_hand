@@ -121,7 +121,7 @@ def generate_launch_description():
     controller_manager_config = PathJoinSubstitution([
         FindPackageShare('robotis_hand_bringup'),
         'config',
-        'hx5_d20',
+        model,
         'hx5_d20_hardware_controller_manager.yaml',
     ])
 
@@ -134,7 +134,7 @@ def generate_launch_description():
     trajectory_params_file = PathJoinSubstitution([
         FindPackageShare('robotis_hand_bringup'),
         'config',
-        'hx5_d20',
+        model,
         init_position_file,
     ])
 
