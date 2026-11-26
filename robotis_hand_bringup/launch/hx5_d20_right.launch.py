@@ -28,6 +28,7 @@ from launch.substitutions import FindExecutable
 from launch.substitutions import LaunchConfiguration
 from launch.substitutions import PathJoinSubstitution
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
 
 
@@ -142,7 +143,7 @@ def generate_launch_description():
     control_node = Node(
         package='controller_manager',
         executable='ros2_control_node',
-        parameters=[{'robot_description': urdf_file}, controller_manager_config],
+        parameters=[{'robot_description': ParameterValue(urdf_file, value_type=str)}, controller_manager_config],
         output='both',
         condition=UnlessCondition(use_sim),
     )
@@ -160,13 +161,13 @@ def generate_launch_description():
             'pressure_r_broadcaster',
         ],
         output='both',
-        parameters=[{'robot_description': urdf_file}],
+        parameters=[{'robot_description': ParameterValue(urdf_file, value_type=str)}],
     )
 
     robot_state_publisher_node = Node(
         package='robot_state_publisher',
         executable='robot_state_publisher',
-        parameters=[{'robot_description': urdf_file, 'use_sim_time': use_sim}],
+        parameters=[{'robot_description': ParameterValue(urdf_file, value_type=str), 'use_sim_time': use_sim}],
         output='both',
     )
 
