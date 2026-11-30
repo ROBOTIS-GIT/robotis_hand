@@ -26,6 +26,7 @@
 #include <memory>
 #include <mutex>
 #include <numeric>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -74,7 +75,14 @@ TactileRviz::TactileRviz()
   sensor_prefix_ = declare_parameter<std::string>(
     "sensor_prefix", "finger_" + hand_suffix(hand_side) + "_sensor");
   num_fingers_ = declare_parameter<int>("num_fingers", 5);
-  num_taxels_ = declare_parameter<int>("num_taxels", 9);
+  const auto model = declare_parameter<std::string>("model", "hx5_d20_rev2");
+  if (model != "hx5_d20_rev1" && model != "hx5_d20_rev2" && model != "hx5_d20_rev3") {
+    throw std::invalid_argument("model must be hx5_d20_rev1, hx5_d20_rev2, or hx5_d20_rev3");
+  }
+  num_taxels_ = declare_parameter<int>("num_taxels", model == "hx5_d20_rev3" ? 10 : 9);
+  if (num_taxels_ != 9 && num_taxels_ != 10) {
+    throw std::invalid_argument("num_taxels must be 9 (3x3) or 10 (2-3-3-2)");
+  }
 
   finger_frames_ = declare_parameter<std::vector<std::string>>(
     "finger_frames", finger_frame_names(hand_side));
@@ -148,12 +156,14 @@ void TactileRviz::init_taxel_positions()
 {
   taxel_xy_.clear();
 
-  const std::array<double, 3> xs = {-taxel_pitch_x_, 0.0, taxel_pitch_x_};
-  const std::array<double, 3> ys = {-taxel_pitch_y_, 0.0, taxel_pitch_y_};
+  const std::vector<int> rows = num_taxels_ == 10 ?
+    std::vector<int>{2, 3, 3, 2} : std::vector<int>{3, 3, 3};
 
-  // Store 3x3 tactile coordinates in row-major order.
-  for (double y : ys) {
-    for (double x : xs) {
+  // Channels run left-to-right, top-to-bottom. Center the shorter end rows.
+  for (size_t row = 0; row < rows.size(); ++row) {
+    const double y = (static_cast<double>(row) - (rows.size() - 1) / 2.0) * taxel_pitch_y_;
+    for (int column = 0; column < rows[row]; ++column) {
+      const double x = (column - (rows[row] - 1) / 2.0) * taxel_pitch_x_;
       taxel_xy_.push_back({x, y});
     }
   }
@@ -312,7 +322,8 @@ std::array<double, 3> TactileRviz::compute_force_vector(
 
   // Normalize CoP and total force.
   const double cop_x_norm = cop_x / std::max(taxel_pitch_x_, 1e-9);
-  const double cop_y_norm = cop_y / std::max(taxel_pitch_y_, 1e-9);
+  const double half_height = (num_taxels_ == 10 ? 1.5 : 1.0) * taxel_pitch_y_;
+  const double cop_y_norm = cop_y / std::max(half_height, 1e-9);
   const double total_norm = total / 100.0;
 
   // Reduce lateral gain for weak contact.
