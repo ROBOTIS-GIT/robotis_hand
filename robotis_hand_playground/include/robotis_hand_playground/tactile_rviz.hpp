@@ -86,7 +86,7 @@ private:
   void publish_markers();
 
   /**
-   * @brief Initialize 3x3 tactile cell coordinates.
+   * @brief Initialize row-major 3x3 or Rev3 2-3-3-2 tactile cell coordinates.
    */
   void init_taxel_positions();
 
