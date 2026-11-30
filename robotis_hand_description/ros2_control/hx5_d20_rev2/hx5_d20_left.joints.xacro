@@ -254,15 +254,15 @@
       <param name="SyncTable 1 Read Address 3">224</param>
       <param name="SyncTable 1 Read Address 4">224</param>
       <param name="SyncTable 1 Read Address 5">72</param>
-      <param name="SyncTable 1 Read Size 1">6</param>
-      <param name="SyncTable 1 Read Size 2">6</param>
-      <param name="SyncTable 1 Read Size 3">6</param>
-      <param name="SyncTable 1 Read Size 4">6</param>
+      <param name="SyncTable 1 Read Size 1">7</param>
+      <param name="SyncTable 1 Read Size 2">7</param>
+      <param name="SyncTable 1 Read Size 3">7</param>
+      <param name="SyncTable 1 Read Size 4">7</param>
       <param name="SyncTable 1 Read Size 5">9</param>
-      <param name="SyncTable 1 Write Address 1">230</param>
-      <param name="SyncTable 1 Write Address 2">230</param>
-      <param name="SyncTable 1 Write Address 3">230</param>
-      <param name="SyncTable 1 Write Address 4">230</param>
+      <param name="SyncTable 1 Write Address 1">231</param>
+      <param name="SyncTable 1 Write Address 2">231</param>
+      <param name="SyncTable 1 Write Address 3">231</param>
+      <param name="SyncTable 1 Write Address 4">231</param>
       <param name="SyncTable 1 Write Address 5">0</param>
       <param name="SyncTable 1 Write Size 1">4</param>
       <param name="SyncTable 1 Write Size 2">4</param>
@@ -274,15 +274,15 @@
       <param name="SyncTable 2 Read Address 3">224</param>
       <param name="SyncTable 2 Read Address 4">224</param>
       <param name="SyncTable 2 Read Address 5">72</param>
-      <param name="SyncTable 2 Read Size 1">6</param>
-      <param name="SyncTable 2 Read Size 2">6</param>
-      <param name="SyncTable 2 Read Size 3">6</param>
-      <param name="SyncTable 2 Read Size 4">6</param>
+      <param name="SyncTable 2 Read Size 1">7</param>
+      <param name="SyncTable 2 Read Size 2">7</param>
+      <param name="SyncTable 2 Read Size 3">7</param>
+      <param name="SyncTable 2 Read Size 4">7</param>
       <param name="SyncTable 2 Read Size 5">9</param>
-      <param name="SyncTable 2 Write Address 1">230</param>
-      <param name="SyncTable 2 Write Address 2">230</param>
-      <param name="SyncTable 2 Write Address 3">230</param>
-      <param name="SyncTable 2 Write Address 4">230</param>
+      <param name="SyncTable 2 Write Address 1">231</param>
+      <param name="SyncTable 2 Write Address 2">231</param>
+      <param name="SyncTable 2 Write Address 3">231</param>
+      <param name="SyncTable 2 Write Address 4">231</param>
       <param name="SyncTable 2 Write Address 5">0</param>
       <param name="SyncTable 2 Write Size 1">4</param>
       <param name="SyncTable 2 Write Size 2">4</param>
@@ -294,15 +294,15 @@
       <param name="SyncTable 3 Read Address 3">224</param>
       <param name="SyncTable 3 Read Address 4">224</param>
       <param name="SyncTable 3 Read Address 5">72</param>
-      <param name="SyncTable 3 Read Size 1">6</param>
-      <param name="SyncTable 3 Read Size 2">6</param>
-      <param name="SyncTable 3 Read Size 3">6</param>
-      <param name="SyncTable 3 Read Size 4">6</param>
+      <param name="SyncTable 3 Read Size 1">7</param>
+      <param name="SyncTable 3 Read Size 2">7</param>
+      <param name="SyncTable 3 Read Size 3">7</param>
+      <param name="SyncTable 3 Read Size 4">7</param>
       <param name="SyncTable 3 Read Size 5">9</param>
-      <param name="SyncTable 3 Write Address 1">230</param>
-      <param name="SyncTable 3 Write Address 2">230</param>
-      <param name="SyncTable 3 Write Address 3">230</param>
-      <param name="SyncTable 3 Write Address 4">230</param>
+      <param name="SyncTable 3 Write Address 1">231</param>
+      <param name="SyncTable 3 Write Address 2">231</param>
+      <param name="SyncTable 3 Write Address 3">231</param>
+      <param name="SyncTable 3 Write Address 4">231</param>
       <param name="SyncTable 3 Write Address 5">0</param>
       <param name="SyncTable 3 Write Size 1">4</param>
       <param name="SyncTable 3 Write Size 2">4</param>
@@ -314,15 +314,15 @@
       <param name="SyncTable 4 Read Address 3">224</param>
       <param name="SyncTable 4 Read Address 4">224</param>
       <param name="SyncTable 4 Read Address 5">72</param>
-      <param name="SyncTable 4 Read Size 1">6</param>
-      <param name="SyncTable 4 Read Size 2">6</param>
-      <param name="SyncTable 4 Read Size 3">6</param>
-      <param name="SyncTable 4 Read Size 4">6</param>
+      <param name="SyncTable 4 Read Size 1">7</param>
+      <param name="SyncTable 4 Read Size 2">7</param>
+      <param name="SyncTable 4 Read Size 3">7</param>
+      <param name="SyncTable 4 Read Size 4">7</param>
       <param name="SyncTable 4 Read Size 5">9</param>
-      <param name="SyncTable 4 Write Address 1">230</param>
-      <param name="SyncTable 4 Write Address 2">230</param>
-      <param name="SyncTable 4 Write Address 3">230</param>
-      <param name="SyncTable 4 Write Address 4">230</param>
+      <param name="SyncTable 4 Write Address 1">231</param>
+      <param name="SyncTable 4 Write Address 2">231</param>
+      <param name="SyncTable 4 Write Address 3">231</param>
+      <param name="SyncTable 4 Write Address 4">231</param>
       <param name="SyncTable 4 Write Address 5">0</param>
       <param name="SyncTable 4 Write Size 1">4</param>
       <param name="SyncTable 4 Write Size 2">4</param>
@@ -334,15 +334,15 @@
       <param name="SyncTable 5 Read Address 3">224</param>
       <param name="SyncTable 5 Read Address 4">224</param>
       <param name="SyncTable 5 Read Address 5">72</param>
-      <param name="SyncTable 5 Read Size 1">6</param>
-      <param name="SyncTable 5 Read Size 2">6</param>
-      <param name="SyncTable 5 Read Size 3">6</param>
-      <param name="SyncTable 5 Read Size 4">6</param>
+      <param name="SyncTable 5 Read Size 1">7</param>
+      <param name="SyncTable 5 Read Size 2">7</param>
+      <param name="SyncTable 5 Read Size 3">7</param>
+      <param name="SyncTable 5 Read Size 4">7</param>
       <param name="SyncTable 5 Read Size 5">9</param>
-      <param name="SyncTable 5 Write Address 1">230</param>
-      <param name="SyncTable 5 Write Address 2">230</param>
-      <param name="SyncTable 5 Write Address 3">230</param>
-      <param name="SyncTable 5 Write Address 4">230</param>
+      <param name="SyncTable 5 Write Address 1">231</param>
+      <param name="SyncTable 5 Write Address 2">231</param>
+      <param name="SyncTable 5 Write Address 3">231</param>
+      <param name="SyncTable 5 Write Address 4">231</param>
       <param name="SyncTable 5 Write Address 5">0</param>
       <param name="SyncTable 5 Write Size 1">4</param>
       <param name="SyncTable 5 Write Size 2">4</param>
@@ -370,10 +370,11 @@
       <param name="Indirect Address 4">129</param>
       <param name="Indirect Address 5">132</param>
       <param name="Indirect Address 6">133</param>
-      <param name="Indirect Address 7">102</param>
-      <param name="Indirect Address 8">103</param>
-      <param name="Indirect Address 9">116</param>
-      <param name="Indirect Address 10">117</param>
+      <param name="Indirect Address 7">146</param>
+      <param name="Indirect Address 8">102</param>
+      <param name="Indirect Address 9">103</param>
+      <param name="Indirect Address 10">116</param>
+      <param name="Indirect Address 11">117</param>
     </gpio>
     <gpio name="dxl142_init">
       <param name="type">controller</param>
@@ -394,10 +395,11 @@
       <param name="Indirect Address 4">129</param>
       <param name="Indirect Address 5">132</param>
       <param name="Indirect Address 6">133</param>
-      <param name="Indirect Address 7">102</param>
-      <param name="Indirect Address 8">103</param>
-      <param name="Indirect Address 9">116</param>
-      <param name="Indirect Address 10">117</param>
+      <param name="Indirect Address 7">146</param>
+      <param name="Indirect Address 8">102</param>
+      <param name="Indirect Address 9">103</param>
+      <param name="Indirect Address 10">116</param>
+      <param name="Indirect Address 11">117</param>
     </gpio>
     <gpio name="dxl143_init">
       <param name="type">controller</param>
@@ -417,10 +419,11 @@
       <param name="Indirect Address 4">129</param>
       <param name="Indirect Address 5">132</param>
       <param name="Indirect Address 6">133</param>
-      <param name="Indirect Address 7">102</param>
-      <param name="Indirect Address 8">103</param>
-      <param name="Indirect Address 9">116</param>
-      <param name="Indirect Address 10">117</param>
+      <param name="Indirect Address 7">146</param>
+      <param name="Indirect Address 8">102</param>
+      <param name="Indirect Address 9">103</param>
+      <param name="Indirect Address 10">116</param>
+      <param name="Indirect Address 11">117</param>
     </gpio>
     <gpio name="dxl144_init">
       <param name="type">controller</param>
@@ -440,10 +443,11 @@
       <param name="Indirect Address 4">129</param>
       <param name="Indirect Address 5">132</param>
       <param name="Indirect Address 6">133</param>
-      <param name="Indirect Address 7">102</param>
-      <param name="Indirect Address 8">103</param>
-      <param name="Indirect Address 9">116</param>
-      <param name="Indirect Address 10">117</param>
+      <param name="Indirect Address 7">146</param>
+      <param name="Indirect Address 8">102</param>
+      <param name="Indirect Address 9">103</param>
+      <param name="Indirect Address 10">116</param>
+      <param name="Indirect Address 11">117</param>
     </gpio>
     <gpio name="dxl146_init">
       <param name="type">controller</param>
@@ -463,10 +467,11 @@
       <param name="Indirect Address 4">129</param>
       <param name="Indirect Address 5">132</param>
       <param name="Indirect Address 6">133</param>
-      <param name="Indirect Address 7">102</param>
-      <param name="Indirect Address 8">103</param>
-      <param name="Indirect Address 9">116</param>
-      <param name="Indirect Address 10">117</param>
+      <param name="Indirect Address 7">146</param>
+      <param name="Indirect Address 8">102</param>
+      <param name="Indirect Address 9">103</param>
+      <param name="Indirect Address 10">116</param>
+      <param name="Indirect Address 11">117</param>
     </gpio>
     <gpio name="dxl147_init">
       <param name="type">controller</param>
@@ -487,10 +492,11 @@
       <param name="Indirect Address 4">129</param>
       <param name="Indirect Address 5">132</param>
       <param name="Indirect Address 6">133</param>
-      <param name="Indirect Address 7">102</param>
-      <param name="Indirect Address 8">103</param>
-      <param name="Indirect Address 9">116</param>
-      <param name="Indirect Address 10">117</param>
+      <param name="Indirect Address 7">146</param>
+      <param name="Indirect Address 8">102</param>
+      <param name="Indirect Address 9">103</param>
+      <param name="Indirect Address 10">116</param>
+      <param name="Indirect Address 11">117</param>
     </gpio>
     <gpio name="dxl148_init">
       <param name="type">controller</param>
@@ -510,10 +516,11 @@
       <param name="Indirect Address 4">129</param>
       <param name="Indirect Address 5">132</param>
       <param name="Indirect Address 6">133</param>
-      <param name="Indirect Address 7">102</param>
-      <param name="Indirect Address 8">103</param>
-      <param name="Indirect Address 9">116</param>
-      <param name="Indirect Address 10">117</param>
+      <param name="Indirect Address 7">146</param>
+      <param name="Indirect Address 8">102</param>
+      <param name="Indirect Address 9">103</param>
+      <param name="Indirect Address 10">116</param>
+      <param name="Indirect Address 11">117</param>
     </gpio>
     <gpio name="dxl149_init">
       <param name="type">controller</param>
@@ -533,10 +540,11 @@
       <param name="Indirect Address 4">129</param>
       <param name="Indirect Address 5">132</param>
       <param name="Indirect Address 6">133</param>
-      <param name="Indirect Address 7">102</param>
-      <param name="Indirect Address 8">103</param>
-      <param name="Indirect Address 9">116</param>
-      <param name="Indirect Address 10">117</param>
+      <param name="Indirect Address 7">146</param>
+      <param name="Indirect Address 8">102</param>
+      <param name="Indirect Address 9">103</param>
+      <param name="Indirect Address 10">116</param>
+      <param name="Indirect Address 11">117</param>
     </gpio>
     <gpio name="dxl151_init">
       <param name="type">controller</param>
@@ -557,10 +565,11 @@
       <param name="Indirect Address 4">129</param>
       <param name="Indirect Address 5">132</param>
       <param name="Indirect Address 6">133</param>
-      <param name="Indirect Address 7">102</param>
-      <param name="Indirect Address 8">103</param>
-      <param name="Indirect Address 9">116</param>
-      <param name="Indirect Address 10">117</param>
+      <param name="Indirect Address 7">146</param>
+      <param name="Indirect Address 8">102</param>
+      <param name="Indirect Address 9">103</param>
+      <param name="Indirect Address 10">116</param>
+      <param name="Indirect Address 11">117</param>
     </gpio>
     <gpio name="dxl152_init">
       <param name="type">controller</param>
@@ -581,10 +590,11 @@
       <param name="Indirect Address 4">129</param>
       <param name="Indirect Address 5">132</param>
       <param name="Indirect Address 6">133</param>
-      <param name="Indirect Address 7">102</param>
-      <param name="Indirect Address 8">103</param>
-      <param name="Indirect Address 9">116</param>
-      <param name="Indirect Address 10">117</param>
+      <param name="Indirect Address 7">146</param>
+      <param name="Indirect Address 8">102</param>
+      <param name="Indirect Address 9">103</param>
+      <param name="Indirect Address 10">116</param>
+      <param name="Indirect Address 11">117</param>
     </gpio>
     <gpio name="dxl153_init">
       <param name="type">controller</param>
@@ -604,10 +614,11 @@
       <param name="Indirect Address 4">129</param>
       <param name="Indirect Address 5">132</param>
       <param name="Indirect Address 6">133</param>
-      <param name="Indirect Address 7">102</param>
-      <param name="Indirect Address 8">103</param>
-      <param name="Indirect Address 9">116</param>
-      <param name="Indirect Address 10">117</param>
+      <param name="Indirect Address 7">146</param>
+      <param name="Indirect Address 8">102</param>
+      <param name="Indirect Address 9">103</param>
+      <param name="Indirect Address 10">116</param>
+      <param name="Indirect Address 11">117</param>
     </gpio>
     <gpio name="dxl154_init">
       <param name="type">controller</param>
@@ -627,10 +638,11 @@
       <param name="Indirect Address 4">129</param>
       <param name="Indirect Address 5">132</param>
       <param name="Indirect Address 6">133</param>
-      <param name="Indirect Address 7">102</param>
-      <param name="Indirect Address 8">103</param>
-      <param name="Indirect Address 9">116</param>
-      <param name="Indirect Address 10">117</param>
+      <param name="Indirect Address 7">146</param>
+      <param name="Indirect Address 8">102</param>
+      <param name="Indirect Address 9">103</param>
+      <param name="Indirect Address 10">116</param>
+      <param name="Indirect Address 11">117</param>
     </gpio>
     <gpio name="dxl156_init">
       <param name="type">controller</param>
@@ -651,10 +663,11 @@
       <param name="Indirect Address 4">129</param>
       <param name="Indirect Address 5">132</param>
       <param name="Indirect Address 6">133</param>
-      <param name="Indirect Address 7">102</param>
-      <param name="Indirect Address 8">103</param>
-      <param name="Indirect Address 9">116</param>
-      <param name="Indirect Address 10">117</param>
+      <param name="Indirect Address 7">146</param>
+      <param name="Indirect Address 8">102</param>
+      <param name="Indirect Address 9">103</param>
+      <param name="Indirect Address 10">116</param>
+      <param name="Indirect Address 11">117</param>
     </gpio>
     <gpio name="dxl157_init">
       <param name="type">controller</param>
@@ -675,10 +688,11 @@
       <param name="Indirect Address 4">129</param>
       <param name="Indirect Address 5">132</param>
       <param name="Indirect Address 6">133</param>
-      <param name="Indirect Address 7">102</param>
-      <param name="Indirect Address 8">103</param>
-      <param name="Indirect Address 9">116</param>
-      <param name="Indirect Address 10">117</param>
+      <param name="Indirect Address 7">146</param>
+      <param name="Indirect Address 8">102</param>
+      <param name="Indirect Address 9">103</param>
+      <param name="Indirect Address 10">116</param>
+      <param name="Indirect Address 11">117</param>
     </gpio>
     <gpio name="dxl158_init">
       <param name="type">controller</param>
@@ -698,10 +712,11 @@
       <param name="Indirect Address 4">129</param>
       <param name="Indirect Address 5">132</param>
       <param name="Indirect Address 6">133</param>
-      <param name="Indirect Address 7">102</param>
-      <param name="Indirect Address 8">103</param>
-      <param name="Indirect Address 9">116</param>
-      <param name="Indirect Address 10">117</param>
+      <param name="Indirect Address 7">146</param>
+      <param name="Indirect Address 8">102</param>
+      <param name="Indirect Address 9">103</param>
+      <param name="Indirect Address 10">116</param>
+      <param name="Indirect Address 11">117</param>
     </gpio>
     <gpio name="dxl159_init">
       <param name="type">controller</param>
@@ -721,10 +736,11 @@
       <param name="Indirect Address 4">129</param>
       <param name="Indirect Address 5">132</param>
       <param name="Indirect Address 6">133</param>
-      <param name="Indirect Address 7">102</param>
-      <param name="Indirect Address 8">103</param>
-      <param name="Indirect Address 9">116</param>
-      <param name="Indirect Address 10">117</param>
+      <param name="Indirect Address 7">146</param>
+      <param name="Indirect Address 8">102</param>
+      <param name="Indirect Address 9">103</param>
+      <param name="Indirect Address 10">116</param>
+      <param name="Indirect Address 11">117</param>
     </gpio>
     <gpio name="dxl161_init">
       <param name="type">controller</param>
@@ -745,10 +761,11 @@
       <param name="Indirect Address 4">129</param>
       <param name="Indirect Address 5">132</param>
       <param name="Indirect Address 6">133</param>
-      <param name="Indirect Address 7">102</param>
-      <param name="Indirect Address 8">103</param>
-      <param name="Indirect Address 9">116</param>
-      <param name="Indirect Address 10">117</param>
+      <param name="Indirect Address 7">146</param>
+      <param name="Indirect Address 8">102</param>
+      <param name="Indirect Address 9">103</param>
+      <param name="Indirect Address 10">116</param>
+      <param name="Indirect Address 11">117</param>
     </gpio>
     <gpio name="dxl162_init">
       <param name="type">controller</param>
@@ -769,10 +786,11 @@
       <param name="Indirect Address 4">129</param>
       <param name="Indirect Address 5">132</param>
       <param name="Indirect Address 6">133</param>
-      <param name="Indirect Address 7">102</param>
-      <param name="Indirect Address 8">103</param>
-      <param name="Indirect Address 9">116</param>
-      <param name="Indirect Address 10">117</param>
+      <param name="Indirect Address 7">146</param>
+      <param name="Indirect Address 8">102</param>
+      <param name="Indirect Address 9">103</param>
+      <param name="Indirect Address 10">116</param>
+      <param name="Indirect Address 11">117</param>
     </gpio>
     <gpio name="dxl163_init">
       <param name="type">controller</param>
@@ -792,10 +810,11 @@
       <param name="Indirect Address 4">129</param>
       <param name="Indirect Address 5">132</param>
       <param name="Indirect Address 6">133</param>
-      <param name="Indirect Address 7">102</param>
-      <param name="Indirect Address 8">103</param>
-      <param name="Indirect Address 9">116</param>
-      <param name="Indirect Address 10">117</param>
+      <param name="Indirect Address 7">146</param>
+      <param name="Indirect Address 8">102</param>
+      <param name="Indirect Address 9">103</param>
+      <param name="Indirect Address 10">116</param>
+      <param name="Indirect Address 11">117</param>
     </gpio>
     <gpio name="dxl164_init">
       <param name="type">controller</param>
@@ -815,10 +834,11 @@
       <param name="Indirect Address 4">129</param>
       <param name="Indirect Address 5">132</param>
       <param name="Indirect Address 6">133</param>
-      <param name="Indirect Address 7">102</param>
-      <param name="Indirect Address 8">103</param>
-      <param name="Indirect Address 9">116</param>
-      <param name="Indirect Address 10">117</param>
+      <param name="Indirect Address 7">146</param>
+      <param name="Indirect Address 8">102</param>
+      <param name="Indirect Address 9">103</param>
+      <param name="Indirect Address 10">116</param>
+      <param name="Indirect Address 11">117</param>
     </gpio>
 
     <gpio name="hand_controller_dummy">
@@ -833,6 +853,7 @@
       <state_interface name="Present Position"/>
       <state_interface name="Present Velocity"/>
       <state_interface name="Present Current"/>
+      <state_interface name="Present Temperature"/>
       <param name="type">virtual_dxl</param>
       <param name="ID">141</param>
       <param name="comm_id">140</param>
@@ -844,6 +865,7 @@
       <state_interface name="Present Position"/>
       <state_interface name="Present Velocity"/>
       <state_interface name="Present Current"/>
+      <state_interface name="Present Temperature"/>
       <param name="type">virtual_dxl</param>
       <param name="ID">142</param>
       <param name="comm_id">140</param>
@@ -855,6 +877,7 @@
       <state_interface name="Present Position"/>
       <state_interface name="Present Velocity"/>
       <state_interface name="Present Current"/>
+      <state_interface name="Present Temperature"/>
       <param name="type">virtual_dxl</param>
       <param name="ID">143</param>
       <param name="comm_id">140</param>
@@ -866,6 +889,7 @@
       <state_interface name="Present Position"/>
       <state_interface name="Present Velocity"/>
       <state_interface name="Present Current"/>
+      <state_interface name="Present Temperature"/>
       <param name="type">virtual_dxl</param>
       <param name="ID">144</param>
       <param name="comm_id">140</param>
@@ -892,6 +916,7 @@
       <state_interface name="Present Position"/>
       <state_interface name="Present Velocity"/>
       <state_interface name="Present Current"/>
+      <state_interface name="Present Temperature"/>
       <param name="type">virtual_dxl</param>
       <param name="ID">146</param>
       <param name="comm_id">140</param>
@@ -903,6 +928,7 @@
       <state_interface name="Present Position"/>
       <state_interface name="Present Velocity"/>
       <state_interface name="Present Current"/>
+      <state_interface name="Present Temperature"/>
       <param name="type">virtual_dxl</param>
       <param name="ID">147</param>
       <param name="comm_id">140</param>
@@ -914,6 +940,7 @@
       <state_interface name="Present Position"/>
       <state_interface name="Present Velocity"/>
       <state_interface name="Present Current"/>
+      <state_interface name="Present Temperature"/>
       <param name="type">virtual_dxl</param>
       <param name="ID">148</param>
       <param name="comm_id">140</param>
@@ -925,6 +952,7 @@
       <state_interface name="Present Position"/>
       <state_interface name="Present Velocity"/>
       <state_interface name="Present Current"/>
+      <state_interface name="Present Temperature"/>
       <param name="type">virtual_dxl</param>
       <param name="ID">149</param>
       <param name="comm_id">140</param>
@@ -951,6 +979,7 @@
       <state_interface name="Present Position"/>
       <state_interface name="Present Velocity"/>
       <state_interface name="Present Current"/>
+      <state_interface name="Present Temperature"/>
       <param name="type">virtual_dxl</param>
       <param name="ID">151</param>
       <param name="comm_id">140</param>
@@ -962,6 +991,7 @@
       <state_interface name="Present Position"/>
       <state_interface name="Present Velocity"/>
       <state_interface name="Present Current"/>
+      <state_interface name="Present Temperature"/>
       <param name="type">virtual_dxl</param>
       <param name="ID">152</param>
       <param name="comm_id">140</param>
@@ -973,6 +1003,7 @@
       <state_interface name="Present Position"/>
       <state_interface name="Present Velocity"/>
       <state_interface name="Present Current"/>
+      <state_interface name="Present Temperature"/>
       <param name="type">virtual_dxl</param>
       <param name="ID">153</param>
       <param name="comm_id">140</param>
@@ -984,6 +1015,7 @@
       <state_interface name="Present Position"/>
       <state_interface name="Present Velocity"/>
       <state_interface name="Present Current"/>
+      <state_interface name="Present Temperature"/>
       <param name="type">virtual_dxl</param>
       <param name="ID">154</param>
       <param name="comm_id">140</param>
@@ -1010,6 +1042,7 @@
       <state_interface name="Present Position"/>
       <state_interface name="Present Velocity"/>
       <state_interface name="Present Current"/>
+      <state_interface name="Present Temperature"/>
       <param name="type">virtual_dxl</param>
       <param name="ID">156</param>
       <param name="comm_id">140</param>
@@ -1021,6 +1054,7 @@
       <state_interface name="Present Position"/>
       <state_interface name="Present Velocity"/>
       <state_interface name="Present Current"/>
+      <state_interface name="Present Temperature"/>
       <param name="type">virtual_dxl</param>
       <param name="ID">157</param>
       <param name="comm_id">140</param>
@@ -1032,6 +1066,7 @@
       <state_interface name="Present Position"/>
       <state_interface name="Present Velocity"/>
       <state_interface name="Present Current"/>
+      <state_interface name="Present Temperature"/>
       <param name="type">virtual_dxl</param>
       <param name="ID">158</param>
       <param name="comm_id">140</param>
@@ -1043,6 +1078,7 @@
       <state_interface name="Present Position"/>
       <state_interface name="Present Velocity"/>
       <state_interface name="Present Current"/>
+      <state_interface name="Present Temperature"/>
       <param name="type">virtual_dxl</param>
       <param name="ID">159</param>
       <param name="comm_id">140</param>
@@ -1069,6 +1105,7 @@
       <state_interface name="Present Position"/>
       <state_interface name="Present Velocity"/>
       <state_interface name="Present Current"/>
+      <state_interface name="Present Temperature"/>
       <param name="type">virtual_dxl</param>
       <param name="ID">161</param>
       <param name="comm_id">140</param>
@@ -1080,6 +1117,7 @@
       <state_interface name="Present Position"/>
       <state_interface name="Present Velocity"/>
       <state_interface name="Present Current"/>
+      <state_interface name="Present Temperature"/>
       <param name="type">virtual_dxl</param>
       <param name="ID">162</param>
       <param name="comm_id">140</param>
@@ -1091,6 +1129,7 @@
       <state_interface name="Present Position"/>
       <state_interface name="Present Velocity"/>
       <state_interface name="Present Current"/>
+      <state_interface name="Present Temperature"/>
       <param name="type">virtual_dxl</param>
       <param name="ID">163</param>
       <param name="comm_id">140</param>
@@ -1102,6 +1141,7 @@
       <state_interface name="Present Position"/>
       <state_interface name="Present Velocity"/>
       <state_interface name="Present Current"/>
+      <state_interface name="Present Temperature"/>
       <param name="type">virtual_dxl</param>
       <param name="ID">164</param>
       <param name="comm_id">140</param>
