@@ -179,7 +179,7 @@
          <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-            <box size="0.01 0.01 0.01" />
+            <box size="0.001 0.001 0.001" />
             </geometry>
             <material name="red">
             <color rgba="1.0 0.0 0.0 1"/>
@@ -336,7 +336,7 @@
          <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-            <box size="0.01 0.01 0.01" />
+            <box size="0.001 0.001 0.001" />
             </geometry>
             <material name="red">
             <color rgba="1.0 0.0 0.0 1"/>
@@ -493,7 +493,7 @@
          <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-            <box size="0.01 0.01 0.01" />
+            <box size="0.001 0.001 0.001" />
             </geometry>
             <material name="red">
             <color rgba="1.0 0.0 0.0 1"/>
@@ -650,7 +650,7 @@
          <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-            <box size="0.01 0.01 0.01" />
+            <box size="0.001 0.001 0.001" />
             </geometry>
             <material name="red">
             <color rgba="1.0 0.0 0.0 1"/>
@@ -807,7 +807,7 @@
          <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
-            <box size="0.01 0.01 0.01" />
+            <box size="0.001 0.001 0.001" />
             </geometry>
             <material name="red">
             <color rgba="1.0 0.0 0.0 1"/>
