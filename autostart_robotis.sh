@@ -11,7 +11,7 @@ launch_terminal() {
     local title=$1
     local command=$2
 
-    /usr/bin/ptyxis --new-window --title="$title" -- bash -c "$command; exec bash" &
+    lxterminal --title="$title" -e "bash -c \"$command; exec bash\"" &
 }
 
 # zenoh
