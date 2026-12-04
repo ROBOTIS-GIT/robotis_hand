@@ -19,7 +19,9 @@
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.actions import ExecuteProcess
+from launch.actions import GroupAction
 from launch.actions import RegisterEventHandler
+from launch.actions import TimerAction
 from launch.conditions import IfCondition
 from launch.conditions import UnlessCondition
 from launch.event_handlers import OnProcessExit
@@ -28,6 +30,7 @@ from launch.substitutions import FindExecutable
 from launch.substitutions import LaunchConfiguration
 from launch.substitutions import PathJoinSubstitution
 from launch_ros.actions import Node
+from launch_ros.actions import PushRosNamespace
 from launch_ros.substitutions import FindPackageShare
 
 
@@ -77,6 +80,11 @@ def generate_launch_description():
             default_value='hx5_d20_rev2',
             description='Robot model name'
         ),
+        DeclareLaunchArgument(
+            'motion',
+            default_value='true',
+            description='Play motion after init_position',
+        ),
     ]
 
     # Launch configurations
@@ -89,6 +97,7 @@ def generate_launch_description():
     init_position = LaunchConfiguration('init_position')
     init_position_file = LaunchConfiguration('init_position_file')
     model = LaunchConfiguration('model')
+    motion = LaunchConfiguration('motion')
 
     # Generate URDF file using xacro
     urdf_file = Command([
@@ -151,13 +160,13 @@ def generate_launch_description():
         package='controller_manager',
         executable='spawner',
         arguments=[
-            '--controller-ros-args',
-            '-r /hand_l_controller/joint_trajectory:='
-            '/leader/joint_trajectory_command_broadcaster_left_hand/joint_trajectory',
+            # '--controller-ros-args',
+            # '-r /hand_l_controller/joint_trajectory:='
+            # '/leader/joint_trajectory_command_broadcaster_left_hand/joint_trajectory',
             'hand_l_controller',
             'joint_state_broadcaster',
             'effort_l_controller',
-            'pressure_l_broadcaster',
+            # 'pressure_l_broadcaster',
         ],
         output='both',
         parameters=[{'robot_description': urdf_file}],
@@ -186,6 +195,15 @@ def generate_launch_description():
         condition=IfCondition(start_rviz),
     )
 
+    HX5_with_namespace = GroupAction(
+        actions=[
+            PushRosNamespace('HX5_left'),
+            control_node,
+            robot_controller_spawner,
+            robot_state_publisher_node,
+        ]
+    )
+
     # Event handlers to ensure order of execution
     delay_rviz_after_joint_state_broadcaster_spawner = RegisterEventHandler(
         event_handler=OnProcessExit(
@@ -207,7 +225,7 @@ def generate_launch_description():
             '-r', '50',
             '-t', '50',
             '-p', '50',
-            '/effort_l_controller/commands',
+            '/HX5_left/effort_l_controller/commands',
             'std_msgs/msg/Float64MultiArray',
             'data: [300.0, 300.0, 300.0, 300.0,'
                     '300.0, 300.0, 300.0, 300.0,'
@@ -224,14 +242,28 @@ def generate_launch_description():
         )
     )
 
+    motion_node = Node(
+        package='robotis_hand_teleop',
+        executable='hx5_motion',
+        output='screen',
+    )
+
+    motion_timer = TimerAction(
+        period=5.0,
+        actions=[motion_node],
+        condition=IfCondition(motion),
+    )
+
     return LaunchDescription(
         declared_arguments
         + [
-            control_node,
-            robot_controller_spawner,
-            robot_state_publisher_node,
+            # control_node,
+            # robot_controller_spawner,
+            # robot_state_publisher_node,
+            HX5_with_namespace,
             delay_rviz_after_joint_state_broadcaster_spawner,
             delay_current_command_process_after_controllers,
             delay_joint_trajectory_executor_after_controllers,
+            motion_timer,
         ]
     )
