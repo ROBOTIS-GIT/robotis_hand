@@ -14,6 +14,9 @@ launch_terminal() {
     /usr/bin/ptyxis --new-window --title="$title" -- bash -c "$command; exec bash" &
 }
 
+# zenoh
+launch_terminal "Zenoh" "docker exec -it $CONTAINER_NAME bash -c 'source /opt/ros/jazzy/setup.bash && source /root/ros2_ws/install/setup.bash && ros2 run rmw_zenoh_cpp rmw_zenohd'"
+
 # # hx2
 # launch_terminal "ROBOTIS HX2" "docker exec -it $CONTAINER_NAME bash -c 'source /opt/ros/jazzy/setup.bash && source /root/ros2_ws/install/setup.bash && python3 /root/ros2_ws/src/robotis_hand/hx2_script.py'"
 
