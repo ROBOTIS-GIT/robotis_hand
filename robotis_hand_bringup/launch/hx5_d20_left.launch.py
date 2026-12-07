@@ -19,6 +19,7 @@
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.actions import ExecuteProcess
+from launch.actions import OpaqueFunction
 from launch.actions import RegisterEventHandler
 from launch.conditions import IfCondition
 from launch.conditions import UnlessCondition
@@ -30,6 +31,8 @@ from launch.substitutions import PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
+
+from robotis_hand_bringup.launch_utils import resolve_hand_models
 
 
 def generate_launch_description():
@@ -75,8 +78,9 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             'model',
-            default_value='hx5_d20_rev2',
-            description='Robot model name'
+            default_value='auto',
+            choices=['auto', 'hx5_d20_rev1', 'hx5_d20_rev2', 'hx5_d20_rev3'],
+            description='Detect the fingertip revision or select a hand model explicitly.'
         ),
     ]
 
@@ -143,7 +147,9 @@ def generate_launch_description():
     control_node = Node(
         package='controller_manager',
         executable='ros2_control_node',
-        parameters=[{'robot_description': ParameterValue(urdf_file, value_type=str)}, controller_manager_config],
+        parameters=[
+            {'robot_description': ParameterValue(urdf_file, value_type=str)},
+            controller_manager_config],
         output='both',
         condition=UnlessCondition(use_sim),
     )
@@ -167,7 +173,9 @@ def generate_launch_description():
     robot_state_publisher_node = Node(
         package='robot_state_publisher',
         executable='robot_state_publisher',
-        parameters=[{'robot_description': ParameterValue(urdf_file, value_type=str), 'use_sim_time': use_sim}],
+        parameters=[{
+            'robot_description': ParameterValue(urdf_file, value_type=str),
+            'use_sim_time': use_sim}],
         output='both',
     )
 
@@ -228,6 +236,8 @@ def generate_launch_description():
     return LaunchDescription(
         declared_arguments
         + [
+            OpaqueFunction(function=resolve_hand_models, kwargs={
+                'model_argument': 'model', 'controllers': (140,)}),
             control_node,
             robot_controller_spawner,
             robot_state_publisher_node,

@@ -320,11 +320,11 @@
             </material>
          </collision>
          <inertial>
-            <origin xyz="7.102508500e-04 4.723840800e-04 1.809864000e-02" />
-            <mass value="1.363720100e-02" />
-            <inertia ixx="2.232432600e-06" ixy="2.731013800e-09" ixz="-1.436237900e-07"
-            iyy="2.018806500e-06" iyz="8.149987600e-08"
-            izz="1.078660600e-06" />
+            <origin xyz="-5.040477600e-04 2.798506000e-04 1.878367700e-02" />
+            <mass value="1.520201000e-02" />
+            <inertia ixx="2.427050800e-04" ixy="-2.056697300e-09" ixz="6.616923100e-05"
+            iyy="2.489919400e-04" iyz="7.339186200e-08"
+            izz="1.989374500e-04" />
          </inertial>
       </link>
       <joint name="${prefix}finger_end_r_joint2" type="fixed">
@@ -477,11 +477,11 @@
             </material>
          </collision>
          <inertial>
-            <origin xyz="7.102508500e-04 4.723840800e-04 1.809864000e-02" />
-            <mass value="1.363720100e-02" />
-            <inertia ixx="2.232432600e-06" ixy="2.731013800e-09" ixz="-1.436237900e-07"
-            iyy="2.018806500e-06" iyz="8.149987600e-08"
-            izz="1.078660600e-06" />
+            <origin xyz="-5.040477600e-04 2.798506000e-04 1.878367700e-02" />
+            <mass value="1.520201000e-02" />
+            <inertia ixx="2.427050800e-04" ixy="-2.056697300e-09" ixz="6.616923100e-05"
+            iyy="2.489919400e-04" iyz="7.339186200e-08"
+            izz="1.989374500e-04" />
          </inertial>
       </link>
       <joint name="${prefix}finger_end_r_joint3" type="fixed">
@@ -634,11 +634,11 @@
             </material>
          </collision>
          <inertial>
-            <origin xyz="7.102508500e-04 4.723840800e-04 1.809864000e-02" />
-            <mass value="1.363720100e-02" />
-            <inertia ixx="2.232432600e-06" ixy="2.731013800e-09" ixz="-1.436237900e-07"
-            iyy="2.018806500e-06" iyz="8.149987600e-08"
-            izz="1.078660600e-06" />
+            <origin xyz="-5.040477600e-04 2.798506000e-04 1.878367700e-02" />
+            <mass value="1.520201000e-02" />
+            <inertia ixx="2.427050800e-04" ixy="-2.056697300e-09" ixz="6.616923100e-05"
+            iyy="2.489919400e-04" iyz="7.339186200e-08"
+            izz="1.989374500e-04" />
          </inertial>
       </link>
       <joint name="${prefix}finger_end_r_joint4" type="fixed">
@@ -791,11 +791,11 @@
             </material>
          </collision>
          <inertial>
-            <origin xyz="7.102508500e-04 4.723840800e-04 1.809864000e-02" />
-            <mass value="1.363720100e-02" />
-            <inertia ixx="2.232432600e-06" ixy="2.731013800e-09" ixz="-1.436237900e-07"
-            iyy="2.018806500e-06" iyz="8.149987600e-08"
-            izz="1.078660600e-06" />
+            <origin xyz="-5.040477600e-04 2.798506000e-04 1.878367700e-02" />
+            <mass value="1.520201000e-02" />
+            <inertia ixx="2.427050800e-04" ixy="-2.056697300e-09" ixz="6.616923100e-05"
+            iyy="2.489919400e-04" iyz="7.339186200e-08"
+            izz="1.989374500e-04" />
          </inertial>
       </link>
       <joint name="${prefix}finger_end_r_joint5" type="fixed">

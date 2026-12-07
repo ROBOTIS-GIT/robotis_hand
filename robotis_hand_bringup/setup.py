@@ -30,6 +30,7 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
+            'detect_hand_model = robotis_hand_bringup.hand_detection:main',
             'joint_trajectory_executor = robotis_hand_bringup.joint_trajectory_executor:main',
         ],
     },
