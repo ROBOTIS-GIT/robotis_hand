@@ -16,8 +16,9 @@
 
 """Resolve hand models before any launch action can open the hardware port."""
 
-from launch.actions import LogInfo, SetLaunchConfiguration
+from launch.actions import SetLaunchConfiguration
 from launch.conditions import IfCondition
+from launch.logging import get_logger
 from launch.substitutions import LaunchConfiguration
 
 from robotis_hand_bringup.hand_detection import detect_hand_models
@@ -46,4 +47,5 @@ def resolve_hand_models(context, *, model_argument, controllers):
         model = 'hx5_d20_rev2' if requested == 'auto' else requested
         message = f'Using {model}' + (' for simulation/mock hardware' if simulated else '')
 
-    return [SetLaunchConfiguration(model_argument, model), LogInfo(msg=message)]
+    get_logger('hand_detection').info(message)
+    return [SetLaunchConfiguration(model_argument, model)]
