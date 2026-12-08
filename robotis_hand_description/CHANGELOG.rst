@@ -2,6 +2,11 @@
 Changelog for package robotis_hand_description
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+1.1.0 (2026-12-07)
+------------------
+* Added robot description files for HX5-D20 rev3
+* Contributors: Hyunwoo Nam
+
 1.0.2 (2026-09-18)
 ------------------
 * Added HX5-D20 rev2 left- and right-hand MuJoCo models and individual and dual-hand scenes.
