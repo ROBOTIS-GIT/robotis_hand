@@ -2,7 +2,7 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>robotis_hand_bringup</name>
-  <version>1.0.2</version>
+  <version>1.1.0</version>
   <description>robotis_hand bringup ROS 2 package.</description>
   <maintainer email="pyo@robotis.com">Pyo</maintainer>
   <license>Apache 2.0</license>
@@ -16,8 +16,10 @@
   <depend>ros_gz_bridge</depend>
   <depend>ros_gz_sim</depend>
   <depend>ros_gz_image</depend>
-  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>dynamixel_sdk</exec_depend>
   <exec_depend>gz_ros2_control</exec_depend>
+  <exec_depend>python3-serial</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
   <exec_depend>ros2_control</exec_depend>
   <exec_depend>ros2_controllers</exec_depend>
   <exec_depend>rviz2</exec_depend>

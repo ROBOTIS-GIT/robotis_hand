@@ -2,6 +2,11 @@
 Changelog for package robotis_hand_bringup
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+1.1.0 (2026-12-07)
+------------------
+* Added bringup scripts for HX5-D20 rev3
+* Contributors: Hyunwoo Nam
+
 1.0.2 (2026-09-18)
 ------------------
 * None

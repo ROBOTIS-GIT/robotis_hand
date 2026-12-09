@@ -23,6 +23,7 @@ import threading
 
 import matplotlib
 from matplotlib.animation import FuncAnimation
+from matplotlib.collections import PolyCollection
 from matplotlib.colors import LinearSegmentedColormap
 import matplotlib.pyplot as plt
 import numpy as np
@@ -43,6 +44,7 @@ matplotlib.rcParams['toolbar'] = 'None'
 @dataclass(frozen=True)
 class VizConfig:
     hand_side: str
+    model: str
     topic: str
     sensor_prefix: str
     num_fingers: int
@@ -59,6 +61,18 @@ class VizConfig:
     # Display
     viz_gain: float
     color_max: float
+
+
+def taxel_positions(num_taxels: int) -> list[tuple[float, float]]:
+    """Return row-major pad coordinates, with the top row at negative Y."""
+    if num_taxels not in (9, 10):
+        raise ValueError('num_taxels must be 9 or 10')
+    rows = (2, 3, 3, 2) if num_taxels == 10 else (3, 3, 3)
+    return [
+        (column - (width - 1) / 2.0, row - (len(rows) - 1) / 2.0)
+        for row, width in enumerate(rows)
+        for column in range(width)
+    ]
 
 
 def _make_qos(best_effort: bool) -> QoSProfile:
@@ -84,11 +98,6 @@ class PressureViz(Node):
 
         self.cfg = self._declare_and_read_params()
 
-        if self.cfg.num_taxels != 9:
-            self.get_logger().warn(
-                f'num_taxels={self.cfg.num_taxels}. This visualizer assumes 9 taxels (3x3).'
-            )
-
         self._lock = threading.Lock()
 
         self._pressure = np.zeros((self.cfg.num_fingers, self.cfg.num_taxels), dtype=float)
@@ -106,7 +115,7 @@ class PressureViz(Node):
         self.get_logger().info(
             f'Subscribing: {self.cfg.topic} | baseline {self.cfg.baseline_seconds:.2f}s '
             f'(~{self._baseline_frames} frames) | gain={self.cfg.viz_gain:.2f} | '
-            f'color_max={self.cfg.color_max:.2f}'
+            f'color_max={self.cfg.color_max:.2f} | taxels={self.cfg.num_taxels}'
         )
 
         self._setup_figure()
@@ -126,7 +135,14 @@ class PressureViz(Node):
         self.declare_parameter('topic', f'/{hand_side}_hand/finger_pressures')
         self.declare_parameter('sensor_prefix', f'finger_{hand_suffix}_sensor')
         self.declare_parameter('num_fingers', 5)
-        self.declare_parameter('num_taxels', 9)
+        self.declare_parameter('model', 'hx5_d20_rev2')
+        model = str(self.get_parameter('model').value)
+        if model not in ('hx5_d20_rev1', 'hx5_d20_rev2', 'hx5_d20_rev3'):
+            raise ValueError('model must be hx5_d20_rev1, hx5_d20_rev2, or hx5_d20_rev3')
+        self.declare_parameter('num_taxels', 10 if model == 'hx5_d20_rev3' else 9)
+        num_taxels = int(self.get_parameter('num_taxels').value)
+        if num_taxels not in (9, 10):
+            raise ValueError('num_taxels must be 9 (3x3) or 10 (2-3-3-2)')
         self.declare_parameter('update_hz', 20.0)
         self.declare_parameter('use_best_effort', True)
 
@@ -140,10 +156,11 @@ class PressureViz(Node):
 
         return VizConfig(
             hand_side=hand_side,
+            model=model,
             topic=str(self.get_parameter('topic').value),
             sensor_prefix=str(self.get_parameter('sensor_prefix').value),
             num_fingers=int(self.get_parameter('num_fingers').value),
-            num_taxels=int(self.get_parameter('num_taxels').value),
+            num_taxels=num_taxels,
             update_hz=float(self.get_parameter('update_hz').value),
             use_best_effort=bool(self.get_parameter('use_best_effort').value),
             baseline_seconds=float(self.get_parameter('baseline_seconds').value),
@@ -257,16 +274,26 @@ class PressureViz(Node):
         self.images = []
 
         for i, ax in enumerate(self.axes):
-            ax.set_facecolor('white')
-            img = ax.imshow(
-                np.zeros((3, 3)),
-                cmap=self.finger_cmaps[i],
-                vmin=0.0,
-                vmax=self.cfg.color_max,
-                interpolation='nearest',
-                origin='upper',
-                aspect='auto',
+            ax.set_facecolor('#d9d9d9')
+            # Center each row for a symmetric pad without honeycomb staggering.
+            positions = np.array(taxel_positions(self.cfg.num_taxels))
+            half_size = 0.47
+            vertices = np.array([
+                [-half_size, -half_size], [half_size, -half_size],
+                [half_size, half_size], [-half_size, half_size],
+            ])
+            cells = positions[:, None, :] + vertices[None, :, :]
+            img = PolyCollection(
+                cells, cmap=self.finger_cmaps[i],
+                edgecolors='#1f1f1f', linewidths=1.2,
             )
+            img.set_clim(0.0, self.cfg.color_max)
+            img.set_array(np.zeros(self.cfg.num_taxels))
+            ax.add_collection(img)
+            # Equal axis scaling keeps the tiles square on screen.
+            ax.set_aspect('equal', adjustable='box')
+            ax.set_xlim(cells[:, :, 0].min() - 0.05, cells[:, :, 0].max() + 0.05)
+            ax.set_ylim(cells[:, :, 1].max() + 0.05, cells[:, :, 1].min() - 0.05)
             self.images.append(img)
 
             ax.text(
@@ -280,23 +307,9 @@ class PressureViz(Node):
             ax.set_xticks([])
             ax.set_yticks([])
 
-            for k in range(4):
-                ax.axhline(k - 0.5, color='#1f1f1f', linewidth=1.2)
-                ax.axvline(k - 0.5, color='#1f1f1f', linewidth=1.2)
-
             for spine in ax.spines.values():
-                spine.set_edgecolor('#555555')
-                spine.set_linewidth(1.0)
+                spine.set_visible(False)
         self.fig.subplots_adjust(left=0.18, right=0.82, top=0.96, bottom=0.03, hspace=0.18)
-
-    @staticmethod
-    def _taxels_to_3x3(taxels: np.ndarray) -> np.ndarray:
-        if taxels.size != 9:
-            out = np.zeros((3, 3), dtype=float)
-            n = min(taxels.size, 9)
-            out.ravel()[:n] = taxels[:n]
-            return out
-        return taxels.reshape(3, 3)
 
     def _update_plot(self, _frame) -> None:
         with self._lock:
@@ -306,9 +319,7 @@ class PressureViz(Node):
         data_viz = np.sqrt(np.clip(data_viz, 0.0, None)) * 8.0
 
         for i, img in enumerate(self.images):
-            grid = self._taxels_to_3x3(data_viz[i, :])
-            grid = np.clip(grid, 0.0, self.cfg.color_max)
-            img.set_data(grid)
+            img.set_array(np.clip(data_viz[i, :], 0.0, self.cfg.color_max))
 
         return self.images
 
