@@ -16,8 +16,9 @@
 
 #include "robotis_hand_pressure_broadcaster/pressure_broadcaster.hpp"
 
-#include <algorithm>
-#include <string_view>
+#include <array>
+#include <cstddef>
+#include <vector>
 
 #include "pluginlib/class_list_macros.hpp"
 #include "rclcpp/logging.hpp"
@@ -27,6 +28,19 @@ namespace robotis_hand_pressure_broadcaster
 
 namespace
 {
+
+template <typename T, typename Allocator>
+bool resize_pressure_array(std::vector<T, Allocator> & values, size_t count)
+{
+  values.resize(count);
+  return true;
+}
+
+template <typename T, size_t N>
+bool resize_pressure_array(std::array<T, N> & values, size_t count)
+{
+  return values.size() == count;
+}
 
 std::string infer_hand_name(const std::vector<std::string> & sensor_names)
 {
@@ -101,7 +115,10 @@ PressureBroadcaster::CallbackReturn PressureBroadcaster::on_configure(
   publisher_ =
     std::make_shared<realtime_tools::RealtimePublisher<robotis_interfaces::msg::HandPressures>>(publisher);
 
-  configure_message();
+  if (!configure_message()) {
+    publisher_.reset();
+    return CallbackReturn::ERROR;
+  }
 
   return CallbackReturn::SUCCESS;
 }
@@ -156,7 +173,7 @@ controller_interface::return_type PressureBroadcaster::update(
   return controller_interface::return_type::OK;
 }
 
-void PressureBroadcaster::configure_message()
+bool PressureBroadcaster::configure_message()
 {
   auto & message = publisher_->msg_;
   message.header.frame_id = frame_id_;
@@ -168,12 +185,24 @@ void PressureBroadcaster::configure_message()
   for (size_t i = 0; i < sensor_names_.size(); ++i) {
     auto & sensor = message.sensors[i];
     sensor.sensor_name = sensor_names_[i];
+    if (!resize_pressure_array(sensor.pressure_names, interface_names_.size()) ||
+      !resize_pressure_array(sensor.pressure_values, interface_names_.size()))
+    {
+      RCLCPP_ERROR(
+        get_node()->get_logger(),
+        "Configured %zu pressure channels, but the installed TactileSensor message has "
+        "fixed arrays of %zu. Use nine channels for rev2 or rebuild robotis_interfaces "
+        "with variable-length pressure arrays for rev3.",
+        interface_names_.size(), sensor.pressure_names.size());
+      return false;
+    }
 
     for (size_t j = 0; j < interface_names_.size(); ++j) {
       sensor.pressure_names[j] = interface_names_[j];
       sensor.pressure_values[j] = 0;
     }
   }
+  return true;
 }
 
 bool PressureBroadcaster::refresh_parameters()

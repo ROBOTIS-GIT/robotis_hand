@@ -37,12 +37,12 @@ public:
   TactileSensor(const rclcpp::Logger & logger, const rclcpp::Clock::SharedPtr & clock);
 
   /**
-   * @brief Check tactile pressure message size.
+   * @brief Check five sensors with matching names and values for nine or ten channels.
    */
   bool check_msg(const HandPressuresPtr msg) const;
 
   /**
-   * @brief Convert tactile pressure message into internal sensor array.
+   * @brief Convert a validated message into sensor data without changing channel order.
    */
   SensorArray parse_sensors(const HandPressuresPtr msg) const;
 

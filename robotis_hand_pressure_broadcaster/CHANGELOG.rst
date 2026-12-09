@@ -2,6 +2,11 @@
 Changelog for package robotis_hand_pressure_broadcaster
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+1.1.0 (2026-12-07)
+------------------
+* Added tactile sensor topic broadcaster support for HX5-D20 rev3
+* Contributors: Hyunwoo Nam
+
 1.0.2 (2026-09-18)
 ------------------
 * None

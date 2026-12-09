@@ -31,28 +31,34 @@ TactileSensor::TactileSensor(const rclcpp::Logger & logger, const rclcpp::Clock:
 
 bool TactileSensor::check_msg(const HandPressuresPtr msg) const
 {
+  if (!msg) {
+    return false;
+  }
   if (msg->sensors.size() != fingers_num) {
     RCLCPP_WARN_THROTTLE(logger_, *clock_, 2000, "sensors size mismatch: %zu", msg->sensors.size());
     return false;
   }
   for (size_t i = 0; i < msg->sensors.size(); ++i) {
-    if (msg->sensors[i].pressure_names.size() != tactiles_num) {
+    const auto & sensor = msg->sensors[i];
+    if (sensor.pressure_names.size() != sensor.pressure_values.size()) {
       RCLCPP_WARN_THROTTLE(logger_,
         *clock_,
         2000,
-        "sensor[%zu] pressure_names size mismatch: %zu",
+        "sensor[%zu] pressure names/values size mismatch: %zu/%zu",
         i,
-        msg->sensors[i].pressure_names.size());
+        sensor.pressure_names.size(),
+        sensor.pressure_values.size());
       return false;
     }
 
-    if (msg->sensors[i].pressure_values.size() != tactiles_num) {
+    const auto count = sensor.pressure_values.size();
+    if (count != 9 && count != 10) {
       RCLCPP_WARN_THROTTLE(logger_,
         *clock_,
         2000,
-        "sensor[%zu] pressure_values size mismatch: %zu",
+        "sensor[%zu] expected 9 or 10 pressure values, received %zu",
         i,
-        msg->sensors[i].pressure_values.size());
+        count);
       return false;
     }
   }
@@ -63,14 +69,14 @@ SensorArray TactileSensor::parse_sensors(const HandPressuresPtr msg) const
 {
   SensorArray out{};
 
-  // Copy tactile sensor names and 3x3 pressure values.
+  // Keep sensor and pressure channel order from the validated message.
   for (size_t i = 0; i < fingers_num; ++i) {
     out[i].name = msg->sensors[i].sensor_name;
 
-    for (size_t j = 0; j < tactiles_num; ++j) {
-      out[i].labels[j] = msg->sensors[i].pressure_names[j];
-      out[i].values[j] = static_cast<double>(msg->sensors[i].pressure_values[j]);
-    }
+    out[i].labels.assign(
+      msg->sensors[i].pressure_names.begin(), msg->sensors[i].pressure_names.end());
+    out[i].values.assign(
+      msg->sensors[i].pressure_values.begin(), msg->sensors[i].pressure_values.end());
   }
   return out;
 }
@@ -83,7 +89,7 @@ bool TactileSensor::update_baseline(
   }
   // Accumulate baseline samples.
   for (int f = 0; f < fingers_num; ++f) {
-    for (int t = 0; t < tactiles_num; ++t) {
+    for (size_t t = 0; t < sensors[f].values.size(); ++t) {
       fingers[f].baseline_sum_tactiles[t] += sensors[f].values[t];
     }
     fingers[f].baseline_samples++;
@@ -104,7 +110,7 @@ bool TactileSensor::update_baseline(
   for (int f = 0; f < fingers_num; ++f) {
     const int count = std::max(1, fingers[f].baseline_samples);
 
-    for (int t = 0; t < tactiles_num; ++t) {
+    for (size_t t = 0; t < sensors[f].values.size(); ++t) {
       fingers[f].baseline_tactiles[t] =
         fingers[f].baseline_sum_tactiles[t] / static_cast<double>(count);
       fingers[f].ema_tactiles[t] = 0.0;
@@ -119,9 +125,9 @@ bool TactileSensor::update_baseline(
 PressureArray TactileSensor::filter_pressure(
   FingerData & finger, const Hx5d20SensorData & sensor) const
 {
-  PressureArray filtered{};
+  PressureArray filtered(sensor.values.size(), 0.0);
 
-  for (int t = 0; t < tactiles_num; ++t) {
+  for (size_t t = 0; t < sensor.values.size(); ++t) {
     double value = sensor.values[t] - finger.baseline_tactiles[t];
 
     // Ignore pressure values lower than baseline.
@@ -155,6 +161,29 @@ void TactileSensor::update_finger_state(FingerData & finger, const Hx5d20SensorD
 void TactileSensor::update_pressure(
   FingerArray & fingers, bool & baseline, const SensorArray & sensors)
 {
+  // A different channel count needs a new baseline for the whole hand.
+  bool layout_changed = false;
+  for (int f = 0; f < fingers_num; ++f) {
+    const auto count = sensors[f].values.size();
+    if (fingers[f].baseline_sum_tactiles.size() != count ||
+      fingers[f].baseline_tactiles.size() != count || fingers[f].ema_tactiles.size() != count)
+    {
+      layout_changed = true;
+      break;
+    }
+  }
+  if (layout_changed) {
+    for (int f = 0; f < fingers_num; ++f) {
+      const auto count = sensors[f].values.size();
+      fingers[f].baseline_sum_tactiles.assign(count, 0.0);
+      fingers[f].baseline_tactiles.assign(count, 0.0);
+      fingers[f].ema_tactiles.assign(count, 0.0);
+      fingers[f].baseline_samples = 0;
+      fingers[f].filtered_force = 0.0;
+    }
+    baseline = false;
+  }
+
   if (update_baseline(fingers, baseline, sensors)) {
     return;
   }
