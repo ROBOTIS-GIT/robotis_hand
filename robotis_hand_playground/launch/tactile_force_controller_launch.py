@@ -18,10 +18,12 @@
 
 import os
 
-
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument
+from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
+import yaml
 
 
 def generate_launch_description():
@@ -31,15 +33,18 @@ def generate_launch_description():
         'param.yaml',
     )
     with open(param_file, 'r', encoding='utf-8') as yaml_file:
-        hand_side = next(line for line in yaml_file if 'hand_side:' in line)
-        hand_side = hand_side.split(':', 1)[1].split('#', 1)[0].strip().strip('"\'')
+        config = yaml.safe_load(yaml_file)
+    default_hand_side = config['tactile_force_controller']['ros__parameters'].get(
+        'hand_side', 'right')
+    hand_side = LaunchConfiguration('hand_side')
+    model = LaunchConfiguration('model')
 
     tactile_force_controller = Node(
         package='robotis_hand_playground',
         executable='tactile_force_controller',
         name='tactile_force_controller',
         output='screen',
-        parameters=[param_file],
+        parameters=[param_file, {'hand_side': hand_side}],
     )
 
     tactile_rviz_node = Node(
@@ -49,10 +54,19 @@ def generate_launch_description():
         output='screen',
         parameters=[{
             'hand_side': hand_side,
+            'model': model,
         }],
     )
 
     return LaunchDescription([
+        DeclareLaunchArgument(
+            'hand_side', default_value=default_hand_side,
+            choices=['right', 'left', 'r', 'l'],
+            description='Hand side for both the force controller and tactile visualization.'),
+        DeclareLaunchArgument(
+            'model', default_value='hx5_d20_rev2',
+            choices=['hx5_d20_rev1', 'hx5_d20_rev2', 'hx5_d20_rev3'],
+            description='Tactile layout: Rev1/Rev2 have 9 channels; Rev3 has 10.'),
         tactile_force_controller,
         tactile_rviz_node,
     ])
