@@ -68,8 +68,8 @@
             <geom class="hx5_d20_right_collision" mesh="hx5_d20_right_thumb_ip"
               name="finger_r_link3_hx5_d20_thumb_ip_collision"/>
             <body name="finger_r_link4" pos="0 0.0355 0">
-              <inertial mass="4.3875236e-02" pos="6.6604979e-05 1.6824458e-02 2.2398502e-04"
-                fullinertia="1.1160744e-05 2.8079428e-06 1.1343106e-05 -8.5593479e-09 -1.7171147e-09 -3.0446511e-07"/>
+              <inertial mass="4.119922300e-02" pos="-3.870050500e-05 1.841562700e-02 -8.257957700e-05"
+                fullinertia="1.133729900e-05 2.721204500e-06 1.152498300e-05 6.881517800e-09 -1.139160700e-08 2.750047800e-07"/>
               <joint name="finger_r_joint4" range="0 1.57" axis="1 0 0"/>
               <geom class="hx5_d20_right_visual" mesh="hx5_d20_right_thumb_tip"/>
               <geom class="hx5_d20_right_collision" mesh="hx5_d20_right_thumb_tip"
@@ -100,8 +100,8 @@
             <geom class="hx5_d20_right_collision" mesh="hx5_d20_right_finger_dip"
               name="finger_r_link7_hx5_d20_finger_dip_collision"/>
             <body name="finger_r_link8" pos="0 0 0.0355">
-              <inertial mass="1.363720100e-02" pos="7.102508500e-04 4.723840800e-04 1.809864000e-02"
-                fullinertia="2.232432600e-06 2.018806500e-06 1.078660600e-06 2.731013800e-09 -1.436237900e-07 8.149987600e-08"/>
+              <inertial mass="1.520201000e-02" pos="-5.077443700e-04 2.798506100e-04 1.877319400e-02"
+                fullinertia="2.384208500e-06 2.149862300e-06 1.234505000e-06 -2.083328800e-09 1.433508400e-07 7.336963400e-08"/>
               <joint name="finger_r_joint8" range="0 1.57" axis="0 1 0"/>
               <geom class="hx5_d20_right_visual" mesh="hx5_d20_right_finger_tip"/>
               <geom class="hx5_d20_right_collision" mesh="hx5_d20_right_finger_tip"
@@ -132,8 +132,8 @@
             <geom class="hx5_d20_right_collision" mesh="hx5_d20_right_finger_dip"
               name="finger_r_link11_hx5_d20_finger_dip_collision"/>
             <body name="finger_r_link12" pos="0 0 0.0355">
-              <inertial mass="1.363720100e-02" pos="7.102508500e-04 4.723840800e-04 1.809864000e-02"
-                fullinertia="2.232432600e-06 2.018806500e-06 1.078660600e-06 2.731013800e-09 -1.436237900e-07 8.149987600e-08"/>
+              <inertial mass="1.520201000e-02" pos="-5.077443700e-04 2.798506100e-04 1.877319400e-02"
+                fullinertia="2.384208500e-06 2.149862300e-06 1.234505000e-06 -2.083328800e-09 1.433508400e-07 7.336963400e-08"/>
               <joint name="finger_r_joint12" range="0 1.57" axis="0 1 0"/>
               <geom class="hx5_d20_right_visual" mesh="hx5_d20_right_finger_tip"/>
               <geom class="hx5_d20_right_collision" mesh="hx5_d20_right_finger_tip"
@@ -164,8 +164,8 @@
             <geom class="hx5_d20_right_collision" mesh="hx5_d20_right_finger_dip"
               name="finger_r_link15_hx5_d20_finger_dip_collision"/>
             <body name="finger_r_link16" pos="0 0 0.0355">
-              <inertial mass="1.363720100e-02" pos="7.102508500e-04 4.723840800e-04 1.809864000e-02"
-                fullinertia="2.232432600e-06 2.018806500e-06 1.078660600e-06 2.731013800e-09 -1.436237900e-07 8.149987600e-08"/>
+              <inertial mass="1.520201000e-02" pos="-5.077443700e-04 2.798506100e-04 1.877319400e-02"
+                fullinertia="2.384208500e-06 2.149862300e-06 1.234505000e-06 -2.083328800e-09 1.433508400e-07 7.336963400e-08"/>
               <joint name="finger_r_joint16" range="0 1.57" axis="0 1 0"/>
               <geom class="hx5_d20_right_visual" mesh="hx5_d20_right_finger_tip"/>
               <geom class="hx5_d20_right_collision" mesh="hx5_d20_right_finger_tip"
@@ -196,8 +196,8 @@
             <geom class="hx5_d20_right_collision" mesh="hx5_d20_right_finger_dip"
               name="finger_r_link19_hx5_d20_finger_dip_collision"/>
             <body name="finger_r_link20" pos="0 0 0.0355">
-              <inertial mass="1.363720100e-02" pos="7.102508500e-04 4.723840800e-04 1.809864000e-02"
-                fullinertia="2.232432600e-06 2.018806500e-06 1.078660600e-06 2.731013800e-09 -1.436237900e-07 8.149987600e-08"/>
+              <inertial mass="1.520201000e-02" pos="-5.077443700e-04 2.798506100e-04 1.877319400e-02"
+                fullinertia="2.384208500e-06 2.149862300e-06 1.234505000e-06 -2.083328800e-09 1.433508400e-07 7.336963400e-08"/>
               <joint name="finger_r_joint20" range="0 1.57" axis="0 1 0"/>
               <geom class="hx5_d20_right_visual" mesh="hx5_d20_right_finger_tip"/>
               <geom class="hx5_d20_right_collision" mesh="hx5_d20_right_finger_tip"
