@@ -19,11 +19,14 @@
 import argparse
 import importlib
 import sys
+import warnings
 
 
 FINGERTIP_VERSION_ADDRESS = 113
 HAND_MODELS = {0: 'hx5_d20_rev2', 1: 'hx5_d20_rev3'}
 BAUD_RATE = 4_000_000
+ALERT_BIT = 0x80
+INSTRUCTION_ERROR_MASK = 0x7F
 
 
 class HandDetectionError(RuntimeError):
@@ -69,10 +72,17 @@ def detect_hand_models(port_name, controller_ids, *, baud_rate=BAUD_RATE, sdk=No
                     f'Cannot read Finger Tip Version at address {FINGERTIP_VERSION_ADDRESS} '
                     f'from controller {controller_id} on {port_name}: '
                     f'{packet.getTxRxResult(result)}')
-            if error:
+            # Protocol 2.0 separates the hardware Alert bit from instruction errors.
+            # A watchdog fault can set Alert while this read still returns valid data.
+            if error & INSTRUCTION_ERROR_MASK:
                 raise HandDetectionError(
                     f'Controller {controller_id} on {port_name} rejected the fingertip read: '
                     f'{packet.getRxPacketError(error)}')
+            if error & ALERT_BIT:
+                warnings.warn(
+                    f'Controller {controller_id} on {port_name} reports a hardware alert, '
+                    'but the fingertip-version read succeeded. Detection does not clear '
+                    'the hardware fault.', RuntimeWarning, stacklevel=2)
             if version not in HAND_MODELS:
                 raise HandDetectionError(
                     f'Unsupported Finger Tip Version {version} from controller {controller_id} '
