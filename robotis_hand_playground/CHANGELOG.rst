@@ -2,6 +2,10 @@
 Changelog for package robotis_hand_playground
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+1.1.1 (2026-12-14)
+------------------
+* None
+
 1.1.0 (2026-12-07)
 ------------------
 * Updated tactile visualization script for HX5-D20 rev3

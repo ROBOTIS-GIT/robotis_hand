@@ -2,6 +2,11 @@
 Changelog for package robotis_hand_bringup
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+1.1.1 (2026-12-14)
+------------------
+* Fixed hand detection to allow hardware-alert responses
+* Contributors: Hyunwoo Nam
+
 1.1.0 (2026-12-07)
 ------------------
 * Added bringup scripts for HX5-D20 rev3
