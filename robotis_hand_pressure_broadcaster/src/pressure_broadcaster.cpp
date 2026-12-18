@@ -29,14 +29,14 @@ namespace robotis_hand_pressure_broadcaster
 namespace
 {
 
-template <typename T, typename Allocator>
+template<typename T, typename Allocator>
 bool resize_pressure_array(std::vector<T, Allocator> & values, size_t count)
 {
   values.resize(count);
   return true;
 }
 
-template <typename T, size_t N>
+template<typename T, size_t N>
 bool resize_pressure_array(std::array<T, N> & values, size_t count)
 {
   return values.size() == count;
@@ -111,9 +111,11 @@ PressureBroadcaster::CallbackReturn PressureBroadcaster::on_configure(
     return CallbackReturn::ERROR;
   }
 
-  auto publisher = get_node()->create_publisher<robotis_interfaces::msg::HandPressures>(topic_name_, 10);
+  auto publisher = get_node()->create_publisher<robotis_interfaces::msg::HandPressures>(
+    topic_name_, 10);
   publisher_ =
-    std::make_shared<realtime_tools::RealtimePublisher<robotis_interfaces::msg::HandPressures>>(publisher);
+    std::make_shared<realtime_tools::RealtimePublisher<robotis_interfaces::msg::HandPressures>>(
+      publisher);
 
   if (!configure_message()) {
     publisher_.reset();
@@ -154,12 +156,12 @@ controller_interface::return_type PressureBroadcaster::update(
     const size_t base = i * interface_names_.size();
 
     auto get_val = [&](size_t offset) -> float {
-      if (base + offset >= state_interfaces_.size()) {
-        return 0.0f;
-      }
-      return static_cast<float>(
-        state_interfaces_[base + offset].get_optional().value_or(0.0));
-    };
+        if (base + offset >= state_interfaces_.size()) {
+          return 0.0f;
+        }
+        return static_cast<float>(
+          state_interfaces_[base + offset].get_optional().value_or(0.0));
+      };
 
     auto & sensor = message.sensors[i];
     for (size_t j = 0; j < sensor.pressure_values.size(); ++j) {
