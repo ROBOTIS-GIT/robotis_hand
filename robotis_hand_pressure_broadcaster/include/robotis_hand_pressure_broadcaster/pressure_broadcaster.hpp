@@ -60,7 +60,7 @@ private:
   std::string topic_name_;
 
   std::shared_ptr<realtime_tools::RealtimePublisher<robotis_interfaces::msg::HandPressures>>
-    publisher_;
+  publisher_;
 };
 
 }  // namespace robotis_hand_pressure_broadcaster
